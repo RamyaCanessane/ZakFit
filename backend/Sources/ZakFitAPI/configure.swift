@@ -2,21 +2,34 @@ import NIOSSL
 import Fluent
 import FluentMySQLDriver
 import Vapor
+import Gatekeeper
 
-/// configures your application
+
 func configure(_ app: Application) async throws {
-    // uncomment to serve files from /Public folder
-    // app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
 
-    app.databases.use(DatabaseConfigurationFactory.mysql(
-        hostname: Environment.get("DATABASE_HOST") ?? "localhost",
-        port: Environment.get("DATABASE_PORT").flatMap(Int.init(_:)) ?? MySQLConfiguration.ianaPortNumber,
-        username: Environment.get("DATABASE_USERNAME") ?? "vapor_username",
-        password: Environment.get("DATABASE_PASSWORD") ?? "vapor_password",
-        database: Environment.get("DATABASE_NAME") ?? "vapor_database"
+    app.databases.use(.mysql(
+        hostname: "127.0.0.1",
+        port: 3306,
+        username: "root",
+        password: "",
+        database: "zakfit",
+        tlsConfiguration: nil
     ), as: .mysql)
+    
+    let corsConfiguration = CORSMiddleware.Configuration(
+        allowedOrigin: .all,
+        allowedMethods: [.GET, .POST, .PUT, .DELETE, .OPTIONS],
+        allowedHeaders: [.accept, .authorization, .contentType, .origin],
+        cacheExpiration: 800
+    )
 
-    app.migrations.add(CreateTodo())
+    let corsMiddleware = CORSMiddleware(configuration: corsConfiguration)
+    app.middleware.use(corsMiddleware, at: .beginning)
+    
+    app.caches.use(.memory)
+    
+    app.gatekeeper.config = .init(maxRequests: 100, per: .minute)
+    app.middleware.use(GatekeeperMiddleware())
 
     // register routes
     try routes(app)

@@ -1,5 +1,5 @@
 {
-  "originHash" : "3bacef6e479128ef56f0d88ade3634e4aa0a23a092fce647f0c5282a3ea62df8",
+  "originHash" : "7bab0abe54a6ce04e59e6d0fbb5f4b756821f8f6394ae76682c09318d8b20e8c",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -53,6 +53,15 @@
       "state" : {
         "revision" : "4d8f31af2a84bdbb69fbf9f4acc12cbf2f47814b",
         "version" : "4.8.0"
+      }
+    },
+    {
+      "identity" : "gatekeeper",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/nodes-vapor/gatekeeper.git",
+      "state" : {
+        "revision" : "9009cfb3eeca0087e0c946ff7a08d2486eb85194",
+        "version" : "4.2.0"
       }
     },
     {
