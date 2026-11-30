@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+.env
+.env.*
+!.env.example
+*.sqlite
