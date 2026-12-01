@@ -36,6 +36,12 @@ final class Meal: Model, Content, @unchecked Sendable {
     @Parent(key: "user_id_meal")
     var user: User
     
+    @Children(for: \.$meal)
+    var mealFoods: [MealFood]
+    
+    @Siblings(through: MealFood.self, from: \.$meal, to: \.$food)
+    var foods: [Food]
+    
     init() {}
     
     init(
