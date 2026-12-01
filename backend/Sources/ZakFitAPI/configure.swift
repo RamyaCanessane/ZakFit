@@ -40,4 +40,5 @@ func configure(_ app: Application) async throws {
     app.migrations.add(CreateActivity())
     app.migrations.add(CreateNotification())
     app.migrations.add(CreateMeal())
+    app.migrations.add(CreateMealFood())
 }
