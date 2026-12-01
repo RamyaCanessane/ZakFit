@@ -3,7 +3,7 @@ import Fluent
 import FluentMySQLDriver
 import Vapor
 import Gatekeeper
-
+import JWT
 
 func configure(_ app: Application) async throws {
 
@@ -30,6 +30,14 @@ func configure(_ app: Application) async throws {
     
     app.gatekeeper.config = .init(maxRequests: 100, per: .minute)
     app.middleware.use(GatekeeperMiddleware())
+    
+    guard let secret = Environment.get("JWT_SECRET") else {
+        fatalError("JWT_SECRET manquant dans le fichier .env")
+    }
+    await app.jwt.keys.add(hmac: HMACKey(from: secret), digestAlgorithm: .sha256)
+    
+    // Sert les fichiers du dossier Public (Swagger)
+    app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
 
     // register routes
     try routes(app)

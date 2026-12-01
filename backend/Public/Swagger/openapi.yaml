@@ -1,0 +1,166 @@
+openapi: 3.0.3
+info:
+  title: ZakFit API
+  description: API de l'application de suivi santé et forme ZakFit
+  version: 1.0.0
+
+servers:
+  - url: /
+
+tags:
+  - name: Utilisateurs
+    description: Inscription, connexion et profil
+
+paths:
+  /users:
+    post:
+      tags: [Utilisateurs]
+      summary: Créer un compte
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+      responses:
+        '201':
+          description: Compte créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Email déjà utilisé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /users/login:
+    post:
+      tags: [Utilisateurs]
+      summary: Se connecter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Connexion réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Email ou mot de passe incorrect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /users/profile:
+    get:
+      tags: [Utilisateurs]
+      summary: Consulter son profil
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Profil de l'utilisateur connecté
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    BadRequest:
+      description: Données manquantes ou invalides
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    CreateUser:
+      type: object
+      required: [lastname, firstname, email, password]
+      properties:
+        lastname:
+          type: string
+          maxLength: 50
+          example: Test
+        firstname:
+          type: string
+          maxLength: 50
+          example: Lina
+        email:
+          type: string
+          format: email
+          maxLength: 100
+          example: lina.test@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: MotDePasse123!
+
+    Login:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: camille.martin@example.com
+        password:
+          type: string
+          format: password
+          example: ZakFit2026!
+
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        lastname:
+          type: string
+        firstname:
+          type: string
+        email:
+          type: string
+          format: email
+
+    Token:
+      type: object
+      properties:
+        token:
+          type: string
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: boolean
+          example: true
+        reason:
+          type: string
