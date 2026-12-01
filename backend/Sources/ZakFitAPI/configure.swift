@@ -35,5 +35,6 @@ func configure(_ app: Application) async throws {
     try routes(app)
     
     app.migrations.add(CreateUser())
+    app.migrations.add(CreateFood())
 
 }
