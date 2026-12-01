@@ -38,4 +38,5 @@ func configure(_ app: Application) async throws {
     app.migrations.add(CreateFood())
     app.migrations.add(CreateGoal())
     app.migrations.add(CreateActivity())
+    app.migrations.add(CreateNotification())
 }
