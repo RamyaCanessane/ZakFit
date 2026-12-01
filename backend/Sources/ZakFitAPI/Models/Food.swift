@@ -35,6 +35,9 @@ final class Food: Model, Content, @unchecked Sendable {
 
     @OptionalParent(key: "createdBy_user_id_food")
     var createdByUser: User?
+    
+    @Siblings(through: MealFood.self, from: \.$food, to: \.$meal)
+    var meals: [Meal]
 
     init() {}
 
