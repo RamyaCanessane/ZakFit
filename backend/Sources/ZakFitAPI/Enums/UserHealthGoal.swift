@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Vapor
 
 enum UserHealthGoal: String, Codable, CaseIterable {
     case weightLoss = "Perte de poids"

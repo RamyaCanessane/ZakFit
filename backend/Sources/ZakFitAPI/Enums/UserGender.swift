@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Vapor
 
 enum UserGender: String, Codable, CaseIterable {
     case man = "Homme"
