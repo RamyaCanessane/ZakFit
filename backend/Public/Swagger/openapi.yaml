@@ -10,6 +10,8 @@ servers:
 tags:
   - name: Utilisateurs
     description: Inscription, connexion et profil
+  - name: Aliments
+    description: Catalogue d'aliments et aliments personnalisés
 
 paths:
   /users:
@@ -111,6 +113,143 @@ paths:
                 $ref: '#/components/schemas/Error'
         '409':
           description: Email déjà utilisé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /foods:
+    get:
+      tags: [Aliments]
+      summary: Lister ou rechercher des aliments
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Recherche par nom d'aliment
+          example: poulet
+      responses:
+        '200':
+          description: Liste des aliments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Food'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [Aliments]
+      summary: Créer un aliment personnalisé
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFood'
+      responses:
+        '201':
+          description: Aliment personnalisé créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Food'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /foods/{foodID}:
+    put:
+      tags: [Aliments]
+      summary: Modifier un de ses aliments personnalisés
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: foodID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFood'
+      responses:
+        '200':
+          description: Aliment mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Food'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Modification interdite (aliment système ou d'un autre utilisateur)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Aliment introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [Aliments]
+      summary: Supprimer un de ses aliments personnalisés
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: foodID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Aliment supprimé
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Suppression interdite (aliment système ou d'un autre utilisateur)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Aliment introuvable
           content:
             application/json:
               schema:
@@ -245,3 +384,95 @@ components:
           example: true
         reason:
           type: string
+
+    CreateFood:
+      type: object
+      required: [name, caloriesPer100g, proteinPer100g, carbsPer100g, fatPer100g]
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          example: Poulet rôti
+        caloriesPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 9999.99
+          example: 165
+        proteinPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 31
+        carbsPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 0
+        fatPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 3.6
+
+    UpdateFood:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          example: Poulet rôti maison
+        caloriesPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 9999.99
+          example: 170
+        proteinPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 32
+        carbsPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 0
+        fatPer100g:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 999.99
+          example: 4
+
+    Food:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        caloriesPer100g:
+          type: number
+          format: double
+        proteinPer100g:
+          type: number
+          format: double
+        carbsPer100g:
+          type: number
+          format: double
+        fatPer100g:
+          type: number
+          format: double
+        isCustom:
+          type: boolean
+        createdByUserID:
+          type: string
+          format: uuid
+          nullable: true
