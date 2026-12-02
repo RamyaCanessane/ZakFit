@@ -254,6 +254,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '409':
+          description: Aliment utilisé dans un repas, suppression impossible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
 components:
   securitySchemes:
@@ -292,6 +298,7 @@ components:
           type: string
           format: password
           minLength: 8
+          maxLength: 72
           example: MotDePasse123!
 
     Login:
@@ -327,6 +334,7 @@ components:
           type: string
           format: password
           minLength: 8
+          maxLength: 72
           example: NouveauMotDePasse123!
         height:
           type: integer
@@ -361,14 +369,18 @@ components:
           format: email
         height:
           type: integer
+          nullable: true
         weight:
           type: number
           format: double
+          nullable: true
         healthGoal:
           type: string
           enum: [Perte de poids, Prise de masse, Maintien]
+          nullable: true
         dietPreference:
           type: string
+          nullable: true
 
     Token:
       type: object

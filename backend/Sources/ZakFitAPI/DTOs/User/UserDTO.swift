@@ -5,7 +5,6 @@
 //  Created by Canessane Ramya on 01/12/2026.
 //
 
-import Foundation
 import Vapor
 
 struct UserDTO: Content {
@@ -13,6 +12,10 @@ struct UserDTO: Content {
     let lastname: String
     let firstname: String
     let email: String
+    let height: Int?
+    let weight: Double?
+    let healthGoal: UserHealthGoal?
+    let dietPreference: String?
 }
 
 extension User {
@@ -21,7 +24,11 @@ extension User {
             id: try requireID(),
             lastname: lastname,
             firstname: firstname,
-            email: email
+            email: email,
+            height: height,
+            weight: weight,
+            healthGoal: healthGoal,
+            dietPreference: dietPreference
         )
     }
 }

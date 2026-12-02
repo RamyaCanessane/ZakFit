@@ -115,6 +115,14 @@ struct FoodController: RouteCollection {
             throw Abort(.forbidden, reason: "Vous ne pouvez supprimer que vos propres aliments personnalisés.")
         }
 
+        let usageCount = try await MealFood.query(on: req.db)
+            .filter(\.$food.$id == foodID)
+            .count()
+
+        guard usageCount == 0 else {
+            throw Abort(.conflict, reason: "Cet aliment est utilisé dans un repas et ne peut pas être supprimé.")
+        }
+
         try await food.delete(on: req.db)
         return .noContent
     }
