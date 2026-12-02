@@ -83,6 +83,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    put:
+      tags: [Utilisateurs]
+      summary: Modifier son profil
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserProfile'
+      responses:
+        '200':
+          description: Profil mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email déjà utilisé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
 components:
   securitySchemes:
@@ -136,6 +168,45 @@ components:
           format: password
           example: ZakFit2026!
 
+    UpdateUserProfile:
+      type: object
+      properties:
+        lastname:
+          type: string
+          maxLength: 50
+          example: Test
+        firstname:
+          type: string
+          maxLength: 50
+          example: Lina
+        email:
+          type: string
+          format: email
+          maxLength: 100
+          example: lina.test@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          example: NouveauMotDePasse123!
+        height:
+          type: integer
+          minimum: 1
+          example: 168
+        weight:
+          type: number
+          format: double
+          minimum: 0.1
+          example: 62.5
+        healthGoal:
+          type: string
+          enum: [Perte de poids, Prise de masse, Maintien]
+          example: Perte de poids
+        dietPreference:
+          type: string
+          maxLength: 30
+          example: Végétarien
+
     User:
       type: object
       properties:
@@ -149,6 +220,16 @@ components:
         email:
           type: string
           format: email
+        height:
+          type: integer
+        weight:
+          type: number
+          format: double
+        healthGoal:
+          type: string
+          enum: [Perte de poids, Prise de masse, Maintien]
+        dietPreference:
+          type: string
 
     Token:
       type: object

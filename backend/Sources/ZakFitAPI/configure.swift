@@ -38,6 +38,15 @@ func configure(_ app: Application) async throws {
     
     // Sert les fichiers du dossier Public (Swagger)
     app.middleware.use(FileMiddleware(publicDirectory: app.directory.publicDirectory))
+    
+    // Encodage et Décodage pour la DATE
+    let encoder = JSONEncoder()
+    encoder.dateEncodingStrategy = .iso8601
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
+
+    ContentConfiguration.global.use(encoder: encoder, for: .json)
+    ContentConfiguration.global.use(decoder: decoder, for: .json)
 
     // register routes
     try routes(app)
