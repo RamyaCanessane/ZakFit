@@ -7,4 +7,5 @@ func routes(_ app: Application) throws {
     try app.register(collection: GoalController())
     try app.register(collection: MealController())
     try app.register(collection: MealFoodController())
+    try app.register(collection: ActivityController())
 }

@@ -14,6 +14,8 @@ tags:
     description: Catalogue d'aliments et aliments personnalisés
   - name: Repas
     description: Repas de l'utilisateur et aliments consommés
+  - name: Activités
+    description: Séances d'activité physique de l'utilisateur
   - name: Objectifs
     description: Objectifs nutritionnels et d'activité de l'utilisateur
 
@@ -720,6 +722,135 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /activities:
+    get:
+      tags: [Activités]
+      summary: Lister ses séances d'activité
+      description: Sans paramètre, renvoie toutes les séances de l'utilisateur connecté, de la plus récente à la plus ancienne. Tous les paramètres sont optionnels et combinables.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [Cardio, Musculation, Yoga, Marche]
+          description: Filtrer par type d'activité
+        - in: query
+          name: minDuration
+          schema:
+            type: integer
+            minimum: 0
+          description: Durée minimale en minutes
+          example: 30
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date
+          description: Date de début incluse (AAAA-MM-JJ)
+          example: '2026-11-30'
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date
+          description: Date de fin incluse (AAAA-MM-JJ)
+          example: '2026-12-06'
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [date, type, duration]
+            default: date
+          description: Critère de tri
+        - in: query
+          name: order
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+          description: Sens du tri
+      responses:
+        '200':
+          description: Liste des séances
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Activity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [Activités]
+      summary: Ajouter une séance
+      description: Si les calories brûlées ne sont pas envoyées, elles sont estimées automatiquement à partir du type d'activité, de la durée et du poids de l'utilisateur (70 kg par défaut).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateActivity'
+      responses:
+        '201':
+          description: Séance créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Activity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /activities/{activityID}:
+    get:
+      tags: [Activités]
+      summary: Consulter une séance
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: activityID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Détail de la séance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Activity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Séance introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1189,3 +1320,45 @@ components:
         unit:
           type: string
           enum: [g, unité]
+
+    CreateActivity:
+      type: object
+      required: [type, date, duration]
+      properties:
+        type:
+          type: string
+          enum: [Cardio, Musculation, Yoga, Marche]
+          example: Cardio
+        date:
+          type: string
+          format: date-time
+          description: Date de la séance, inférieure ou égale à aujourd'hui
+          example: '2026-12-04T00:00:00Z'
+        duration:
+          type: integer
+          minimum: 0
+          description: Durée en minutes
+          example: 45
+        caloriesBurned:
+          type: integer
+          minimum: 0
+          description: Calories brûlées (estimées automatiquement si absentes)
+          example: 350
+
+    Activity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [Cardio, Musculation, Yoga, Marche]
+        date:
+          type: string
+          format: date-time
+        duration:
+          type: integer
+        caloriesBurned:
+          type: integer
+          nullable: true
