@@ -29,6 +29,9 @@ final class Food: Model, Content, @unchecked Sendable {
 
     @Field(key: "fatPer100g_food")
     var fatPer100g: Double
+    
+    @OptionalField(key: "unitWeight_food")
+    var unitWeight: Double?
 
     @Field(key: "isCustom_food")
     var isCustom: Bool
@@ -48,6 +51,7 @@ final class Food: Model, Content, @unchecked Sendable {
         proteinPer100g: Double,
         carbsPer100g: Double,
         fatPer100g: Double,
+        unitWeight: Double? = nil,
         isCustom: Bool = false,
         createdByUserID: UUID? = nil
     ) {
@@ -57,6 +61,7 @@ final class Food: Model, Content, @unchecked Sendable {
         self.proteinPer100g = proteinPer100g
         self.carbsPer100g = carbsPer100g
         self.fatPer100g = fatPer100g
+        self.unitWeight = unitWeight
         self.isCustom = isCustom
         self.$createdByUser.id = createdByUserID
     }

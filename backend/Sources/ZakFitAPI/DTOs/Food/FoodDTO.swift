@@ -15,6 +15,7 @@ struct FoodDTO: Content {
     let proteinPer100g: Double
     let carbsPer100g: Double
     let fatPer100g: Double
+    let unitWeight: Double?
     let isCustom: Bool
     let createdByUserID: UUID?
 }
@@ -28,6 +29,7 @@ extension Food {
             proteinPer100g: proteinPer100g,
             carbsPer100g: carbsPer100g,
             fatPer100g: fatPer100g,
+            unitWeight: unitWeight,
             isCustom: isCustom,
             createdByUserID: $createdByUser.id
         )

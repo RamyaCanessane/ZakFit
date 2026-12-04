@@ -17,6 +17,7 @@ struct CreateFood: AsyncMigration {
             .field("proteinPer100g_food", .double, .required)
             .field("carbsPer100g_food", .double, .required)
             .field("fatPer100g_food", .double, .required)
+            .field("unitWeight_food", .double)
             .field("isCustom_food", .bool, .required)
             .field("createdBy_user_id_food", .uuid, .references(User.schema, .id))
             .create()

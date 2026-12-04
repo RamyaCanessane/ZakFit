@@ -5,4 +5,5 @@ func routes(_ app: Application) throws {
     try app.register(collection: UserController())
     try app.register(collection: FoodController())
     try app.register(collection: GoalController())
+    try app.register(collection: MealController())
 }

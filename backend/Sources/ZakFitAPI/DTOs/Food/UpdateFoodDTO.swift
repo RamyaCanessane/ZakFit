@@ -14,6 +14,7 @@ struct UpdateFoodDTO: Content, Validatable {
     var proteinPer100g: Double?
     var carbsPer100g: Double?
     var fatPer100g: Double?
+    var unitWeight: Double?
 
     static func validations(_ validations: inout Validations) {
         validations.add("name", as: String.self, is: !.empty && .count(...100), required: false)
@@ -21,5 +22,6 @@ struct UpdateFoodDTO: Content, Validatable {
         validations.add("proteinPer100g", as: Double.self, is: .range(0...999.99), required: false)
         validations.add("carbsPer100g", as: Double.self, is: .range(0...999.99), required: false)
         validations.add("fatPer100g", as: Double.self, is: .range(0...999.99), required: false)
+        validations.add("unitWeight", as: Double.self, is: .range(0.01...), required: false)
     }
 }

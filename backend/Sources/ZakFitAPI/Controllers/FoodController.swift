@@ -51,6 +51,7 @@ struct FoodController: RouteCollection {
             proteinPer100g: dto.proteinPer100g,
             carbsPer100g: dto.carbsPer100g,
             fatPer100g: dto.fatPer100g,
+            unitWeight: dto.unitWeight,
             isCustom: true,
             createdByUserID: payload.id
         )
@@ -93,6 +94,9 @@ struct FoodController: RouteCollection {
         }
         if let fat = dto.fatPer100g {
             food.fatPer100g = fat
+        }
+        if let unitWeight = dto.unitWeight {
+            food.unitWeight = unitWeight
         }
 
         try await food.save(on: req.db)
