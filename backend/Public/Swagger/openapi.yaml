@@ -529,6 +529,197 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /meals/{mealID}/foods:
+    get:
+      tags: [Repas]
+      summary: Lister les aliments d'un repas
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: mealID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste des lignes repas/aliment
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MealFood'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Accès interdit à ce repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Repas introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags: [Repas]
+      summary: Ajouter un aliment à un repas
+      description: Ajoute un aliment au repas et recalcule automatiquement les totaux du repas. Un aliment ne peut apparaître qu'une seule fois par repas.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: mealID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateMealFood'
+      responses:
+        '201':
+          description: Aliment ajouté au repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MealFood'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Accès interdit à ce repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Repas ou aliment introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Cet aliment est déjà présent dans ce repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /meals/{mealID}/foods/{mealFoodID}:
+    put:
+      tags: [Repas]
+      summary: Modifier la quantité ou l'unité d'un aliment dans un repas
+      description: Met à jour la ligne repas/aliment et recalcule automatiquement les totaux du repas.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: mealID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: mealFoodID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMealFood'
+      responses:
+        '200':
+          description: Ligne repas/aliment mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MealFood'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Accès interdit ou ligne n'appartenant pas à ce repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Repas, aliment ou ligne repas/aliment introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [Repas]
+      summary: Retirer un aliment d'un repas
+      description: Supprime la ligne repas/aliment et recalcule automatiquement les totaux du repas.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: mealID
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: mealFoodID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Aliment retiré du repas
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Accès interdit ou ligne n'appartenant pas à ce repas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Repas ou ligne repas/aliment introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -944,3 +1135,57 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/MealItem'
+
+    CreateMealFood:
+      type: object
+      required: [foodID, quantity, unit]
+      properties:
+        foodID:
+          type: string
+          format: uuid
+          example: 550e8400-e29b-41d4-a716-446655440000
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
+          example: 150
+        unit:
+          type: string
+          enum: [g, unité]
+          example: g
+          description: Unité de la quantité. L'unité nécessite que l'aliment ait un poids d'unité (unitWeight)
+
+    UpdateMealFood:
+      type: object
+      properties:
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
+          example: 200
+        unit:
+          type: string
+          enum: [g, unité]
+          example: g
+          description: Unité de la quantité. L'unité nécessite que l'aliment ait un poids d'unité (unitWeight)
+
+    MealFood:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        mealID:
+          type: string
+          format: uuid
+        foodID:
+          type: string
+          format: uuid
+        quantity:
+          type: number
+          format: double
+        unit:
+          type: string
+          enum: [g, unité]
