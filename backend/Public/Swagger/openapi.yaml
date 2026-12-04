@@ -16,6 +16,8 @@ tags:
     description: Repas de l'utilisateur et aliments consommés
   - name: Activités
     description: Séances d'activité physique de l'utilisateur
+  - name: Notifications
+    description: Rappels et messages motivants
   - name: Objectifs
     description: Objectifs nutritionnels et d'activité de l'utilisateur
 
@@ -851,6 +853,93 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /notifications:
+    get:
+      tags: [Notifications]
+      summary: Lister ses notifications
+      description: Renvoie les notifications de l'utilisateur connecté dont l'heure d'envoi prévue est passée, de la plus récente à la plus ancienne.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: isRead
+          schema:
+            type: boolean
+          description: Filtrer sur les notifications lues (true) ou non lues (false)
+      responses:
+        '200':
+          description: Liste des notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /notifications/generate:
+    post:
+      tags: [Notifications]
+      summary: Générer les notifications selon les progrès
+      description: Analyse les objectifs et les progrès de l'utilisateur et crée les notifications utiles (rappel d'entraînement à partir de 80 % de l'objectif hebdomadaire d'activité, message motivant à partir de 90 % de l'objectif calorique du jour). Au plus une notification par type et par jour. Renvoie les notifications créées.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Notifications créées (liste vide si aucune)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /notifications/{notificationID}/read:
+    put:
+      tags: [Notifications]
+      summary: Marquer une notification comme lue
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: notificationID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Notification marquée comme lue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Notification introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1362,3 +1451,20 @@ components:
         caloriesBurned:
           type: integer
           nullable: true
+
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [Rappel entraînement, Rappel pesée, Motivation]
+        message:
+          type: string
+        scheduledAt:
+          type: string
+          format: date-time
+        isRead:
+          type: boolean
