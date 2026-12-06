@@ -18,6 +18,8 @@ tags:
     description: Séances d'activité physique de l'utilisateur
   - name: Notifications
     description: Rappels et messages motivants
+  - name: Tableau de bord
+    description: Synthèse des repas, des activités et de la progression vers les objectifs
   - name: Objectifs
     description: Objectifs nutritionnels et d'activité de l'utilisateur
 
@@ -940,6 +942,37 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /dashboard:
+    get:
+      tags: [Tableau de bord]
+      summary: Consulter son tableau de bord
+      description: Renvoie, pour le jour demandé et la semaine (lundi au dimanche) qui le contient, les calories et macronutriments consommés, les activités, la comparaison avec les objectifs et les données pour les graphiques.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: date
+          schema:
+            type: string
+            format: date
+          description: Jour à afficher (AAAA-MM-JJ). Par défaut, aujourd'hui.
+          example: '2026-12-01'
+      responses:
+        '200':
+          description: Tableau de bord
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Token manquant, invalide ou expiré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1468,3 +1501,101 @@ components:
           format: date-time
         isRead:
           type: boolean
+
+    MacroTotals:
+      type: object
+      properties:
+        calories:
+          type: number
+          format: double
+        protein:
+          type: number
+          format: double
+        carbs:
+          type: number
+          format: double
+        fat:
+          type: number
+          format: double
+
+    DashboardDay:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        consumed:
+          $ref: '#/components/schemas/MacroTotals'
+        caloriesBurned:
+          type: integer
+        activityMinutes:
+          type: integer
+        sessions:
+          type: integer
+
+    SessionsByType:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [Cardio, Musculation, Yoga, Marche]
+        sessions:
+          type: integer
+
+    DashboardProgress:
+      type: object
+      description: Pourcentages d'atteinte des objectifs (null si l'objectif n'est pas défini)
+      properties:
+        caloriesPercent:
+          type: integer
+          nullable: true
+        proteinPercent:
+          type: integer
+          nullable: true
+        carbsPercent:
+          type: integer
+          nullable: true
+        fatPercent:
+          type: integer
+          nullable: true
+        burnedCaloriesPercent:
+          type: integer
+          nullable: true
+        weeklyMinutesPercent:
+          type: integer
+          nullable: true
+        weeklyWorkoutsPercent:
+          type: integer
+          nullable: true
+
+    Dashboard:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        weekStart:
+          type: string
+          format: date
+        weekEnd:
+          type: string
+          format: date
+        today:
+          $ref: '#/components/schemas/DashboardDay'
+        week:
+          type: array
+          description: Les 7 jours de la semaine, du lundi au dimanche
+          items:
+            $ref: '#/components/schemas/DashboardDay'
+        weekTotals:
+          $ref: '#/components/schemas/DashboardDay'
+        sessionsByType:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionsByType'
+        goals:
+          allOf:
+            - $ref: '#/components/schemas/Goal'
+          nullable: true
+        progress:
+          $ref: '#/components/schemas/DashboardProgress'

@@ -9,4 +9,5 @@ func routes(_ app: Application) throws {
     try app.register(collection: MealFoodController())
     try app.register(collection: ActivityController())
     try app.register(collection: NotificationController())
+    try app.register(collection: DashboardController())
 }
