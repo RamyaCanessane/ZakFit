@@ -8,13 +8,18 @@
 import Foundation
 
 struct DashboardDaySummary: Codable, Sendable {
-    let date: String?
-    let consumedCalories: Double?
-    let consumedProtein: Double?
-    let consumedCarbs: Double?
-    let consumedFat: Double?
+    let date: Date
+    let consumed: MacroTotals
     let burnedCalories: Double?
     let activityMinutes: Int?
-    let workoutsCount: Int?
+    let sessions: Int?
 }
+
+struct MacroTotals: Codable, Sendable {
+    let calories: Double
+    let protein: Double
+    let carbs: Double
+    let fat: Double
+}
+
 

@@ -7,10 +7,11 @@
 
 import Foundation
 
-struct MealFoodItem: Codable, Identifiable, Sendable {
-    let id: UUID
-    let food: Food?
-    let foodID: UUID?
+struct MealItem: Codable, Sendable, Identifiable {
+    let foodID: UUID
+    let name: String
     let quantity: Double
     let unit: MealFoodUnit
+    
+    var id: UUID { foodID }
 }

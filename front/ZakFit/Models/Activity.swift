@@ -10,7 +10,10 @@ import Foundation
 struct Activity: Codable, Identifiable, Sendable {
     let id: UUID
     let type: ActivityType
-    let date: String
+    let date: Date
     let duration: Int
     let caloriesBurned: Int?
 }
+
+
+
