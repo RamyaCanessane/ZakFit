@@ -1,5 +1,5 @@
 //
-//  ActivityTypeChips.swift
+//  ActivityTypePicker.swift
 //  ZakFit
 //
 //  Created by Canessane Ramya on 08/12/2026.
@@ -24,10 +24,10 @@ struct ActivityTypePicker: View {
     private func chip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 11, weight: .medium))        // Figma
+                .font(.system(size: 8, weight: .semibold))
                 .foregroundStyle(isSelected ? .white : Color.textGray)
                 .padding(.horizontal, 12)
-                .frame(height: 28)                               // Figma
+                .frame(height: 28)
                 .background(Capsule().fill(isSelected ? Color.mainOrange : .white))
                 .overlay(Capsule().stroke(Color.borderGray))
         }
@@ -37,7 +37,7 @@ struct ActivityTypePicker: View {
 
 #Preview {
     @Previewable @State var type: ActivityType?
-    ActivityTypeChips(selection: $type)
+    ActivityTypePicker(selection: $type)
         .padding()
         .background(Color.bg)
 }

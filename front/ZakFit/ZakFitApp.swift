@@ -15,10 +15,7 @@ struct ZakFitApp: App {
         WindowGroup {
             Group {
                 if session.isAuthenticated {
-                    VStack(spacing: 16) {
-                        Text("Connecté")
-                        Button("Se déconnecter") { session.logout() }
-                    }
+                    ContentView()
                 } else {
                     MainView()
                 }

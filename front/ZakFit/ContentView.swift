@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(SessionManager.self) private var session
+    
     var body: some View {
         TabView {
             Tab("Accueil", systemImage: "house.fill") {
@@ -19,11 +21,11 @@ struct ContentView: View {
             }
 
             Tab("Activités", systemImage: "waveform.path.ecg") {
-               
+               ActivitiesView()
             }
 
             Tab("Profil", systemImage: "person.fill") {
-                
+                Button("Se déconnecter") { session.logout() }
             }
         }
         .tint(.mainOrange)
@@ -32,4 +34,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environment(SessionManager())
 }

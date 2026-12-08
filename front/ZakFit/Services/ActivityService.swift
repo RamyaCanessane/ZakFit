@@ -14,4 +14,8 @@ struct ActivityService {
     func fetchActivities() async throws -> [Activity] {
         try await api.request("activities")
     }
+    
+    func addActivity() async throws -> Activity {
+        try await api.request("activities", method: .post)
+    }
 }

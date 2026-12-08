@@ -7,12 +7,36 @@
 
 import SwiftUI
 
-struct ActivityWeakHeader: View {
+struct ActivityWeekHeader: View {
+    let title: String
+    let dateRange: String
+    let sessionCount: Int?   // nil dans la vue Semaine
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack(spacing: 6) {
+            Text(title)
+                .font(.system(size: 13, weight: .bold))
+            Text(dateRange)
+                .font(.system(size: 9, weight: .regular))
+                .foregroundStyle(Color.textGray)
+            Spacer()
+            if let sessionCount {
+                Text("\(sessionCount) séance\(sessionCount > 1 ? "s" : "")")
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(Color.mainOrange)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 4)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(.iconBg))
+            }
+        }
     }
 }
 
 #Preview {
-    ActivityWeakHeader()
+    VStack {
+        ActivityWeekHeader(title: "Cette semaine", dateRange: "12–18 mai", sessionCount: nil)
+        ActivityWeekHeader(title: "Semaine 4", dateRange: "12–18 mai", sessionCount: 3)
+    }
+    .padding()
+    .background(Color.bg)
 }
