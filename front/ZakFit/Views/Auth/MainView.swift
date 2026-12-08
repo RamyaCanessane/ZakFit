@@ -13,7 +13,7 @@ struct MainView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: 30) {
                 AuthHeader()
                     .padding(.top, 40)
 
