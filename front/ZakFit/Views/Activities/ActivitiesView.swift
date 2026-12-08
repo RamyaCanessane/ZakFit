@@ -9,13 +9,24 @@ import SwiftUI
 
 struct ActivitiesView: View {
     @State private var vm = ActivitiesViewModel()
+    @State private var showAdd = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Activités")
-                        .font(.system(size: 28, weight: .bold))
+                    HStack {
+                        Text("Activités")
+                            .font(.system(size: 28, weight: .bold))   
+                        Spacer()
+                        Button { showAdd = true } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 40, height: 40)
+                                .background(Circle().fill(.mainOrange))
+                        }
+                    }
 
                     Picker("Période", selection: $vm.period) {
                         ForEach(ActivityPeriod.allCases, id: \.self) { period in
@@ -29,7 +40,7 @@ struct ActivitiesView: View {
                     HStack {
                         let count = vm.visibleActivities.count
                         Text("\(count) activité\(count > 1 ? "s" : "")")
-                            .font(.system(size: 11)) // figma
+                            .font(.system(size: 11))
                             .foregroundStyle(Color.textGray)
                         Spacer()
                         Button {
@@ -39,7 +50,7 @@ struct ActivitiesView: View {
                                 Text(vm.newestFirst ? "Date récente" : "Date ancienne")
                                 Image(systemName: vm.newestFirst ? "chevron.down" : "chevron.up")
                             }
-                            .font(.system(size: 11, weight: .medium)) // figma
+                            .font(.system(size: 10, weight: .medium)) 
                             .foregroundStyle(.black)
                         }
                     }
@@ -72,6 +83,9 @@ struct ActivitiesView: View {
             }
             .background(Color.bg.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(isPresented: $showAdd) {
+                AddActivityView { await vm.load() }
+            }
             .refreshable { await vm.load() }
             .task { await vm.load() }
         }

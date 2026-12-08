@@ -14,8 +14,17 @@ struct ActivityService {
     func fetchActivities() async throws -> [Activity] {
         try await api.request("activities")
     }
-    
-    func addActivity() async throws -> Activity {
-        try await api.request("activities", method: .post)
+
+    func create(type: ActivityType, duration: Int, caloriesBurned: Int?) async throws {
+        let _: Activity = try await api.request(
+            "activities",
+            method: .post,
+            body: CreateActivityRequest(
+                type: type,
+                date: .now,
+                duration: duration,
+                caloriesBurned: caloriesBurned
+            )
+        )
     }
 }

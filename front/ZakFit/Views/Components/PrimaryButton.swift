@@ -19,14 +19,14 @@ struct PrimaryButton: View {
                     ProgressView().tint(.white)
                 } else {
                     Text(title)
-                        .font(.system(size: 15, weight: .bold))
+                        .font(.system(size: 16, weight: .heavy))
                 }
             }
             .frame(maxWidth: .infinity)
             .frame(height: 50)
-            .background(Color.mainOrange)
+            .background(.mainOrange)
             .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(RoundedRectangle(cornerRadius: 15))
         }
         .disabled(isLoading)
     }
