@@ -9,9 +9,21 @@ import SwiftUI
 
 @main
 struct ZakFitApp: App {
+    @State private var session = SessionManager()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                if session.isAuthenticated {
+                    VStack(spacing: 16) {
+                        Text("Connecté")
+                        Button("Se déconnecter") { session.logout() }
+                    }
+                } else {
+                    MainView()
+                }
+            }
+            .environment(session)
         }
     }
 }
