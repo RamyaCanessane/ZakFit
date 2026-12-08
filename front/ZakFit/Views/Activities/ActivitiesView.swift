@@ -10,6 +10,7 @@ import SwiftUI
 struct ActivitiesView: View {
     @State private var vm = ActivitiesViewModel()
     @State private var showAdd = false
+    @State private var showFilters = false
 
     var body: some View {
         NavigationStack {
@@ -34,8 +35,20 @@ struct ActivitiesView: View {
                         }
                     }
                     .pickerStyle(.segmented)
+                    .disabled(vm.hasDateRange)
+                    .opacity(vm.hasDateRange ? 0.5 : 1)
 
-                    ActivityTypePicker(selection: $vm.selectedType)
+                    HStack(spacing: 8) {
+                        ActivityTypePicker(selection: $vm.selectedType)
+                        Button { showFilters = true } label: {
+                            Image(systemName: "line.3.horizontal.decrease")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(vm.isFilterActive ? .white : Color.textGray)
+                                .frame(width: 32, height: 32)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(vm.isFilterActive ? Color.mainOrange : .white))
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.borderGray))
+                        }
+                    }
 
                     HStack {
                         let count = vm.visibleActivities.count
@@ -68,9 +81,10 @@ struct ActivitiesView: View {
                     ForEach(vm.groups) { group in
                         VStack(alignment: .leading, spacing: 8) {
                             ActivityWeekHeader(
-                                title: vm.period == .week ? "Cette semaine" : "Semaine \(group.number)",
+                                title: vm.hasDateRange ? "Semaine"
+                                    : (vm.period == .week ? "Cette semaine" : "Semaine \(group.number)"),
                                 dateRange: group.dateRange,
-                                sessionCount: vm.period == .month ? group.activities.count : nil)
+                                sessionCount: (vm.period == .month || vm.hasDateRange) ? group.activities.count : nil)
                             ForEach(group.activities) { activity in
                                 ActivityRow(activity: activity)
                             }
@@ -85,6 +99,9 @@ struct ActivitiesView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(isPresented: $showAdd) {
                 AddActivityView { await vm.load() }
+            }
+            .sheet(isPresented: $showFilters) {
+                ActivityFiltersSheet(vm: vm)
             }
             .refreshable { await vm.load() }
             .task { await vm.load() }

@@ -12,6 +12,9 @@ final class ActivitiesViewModel {
     var period: ActivityPeriod = .week
     var selectedType: ActivityType?   // nil = Toutes
     var newestFirst = true
+    var minDuration = 0
+    var dateFrom: Date?
+    var dateTo: Date?
     var errorMessage: String?
 
     private(set) var activities: [Activity] = []
@@ -37,10 +40,36 @@ final class ActivitiesViewModel {
         }
     }
 
+    // MARK: - Filtres
+
+    var isFilterActive: Bool {
+        minDuration > 0 || dateFrom != nil || dateTo != nil
+    }
+    
+    var hasDateRange: Bool {
+        dateFrom != nil || dateTo != nil
+    }
+
+    func resetFilters() {
+        minDuration = 0
+        dateFrom = nil
+        dateTo = nil
+    }
+
+    // MARK: - Données affichées
+
     var visibleActivities: [Activity] {
         let start = periodStart
+        let from = dateFrom.map { calendar.startOfDay(for: $0) }
+        let to = dateTo.flatMap {
+            calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: $0))
+        }
         return activities
-            .filter { $0.date >= start && (selectedType == nil || $0.type == selectedType) }
+            .filter { hasDateRange || $0.date >= start }
+            .filter { selectedType == nil || $0.type == selectedType }
+            .filter { $0.duration >= minDuration }
+            .filter { from == nil || $0.date >= from! }
+            .filter { to == nil || $0.date < to! }
             .sorted { newestFirst ? $0.date > $1.date : $0.date < $1.date }
     }
 
@@ -57,6 +86,8 @@ final class ActivitiesViewModel {
                                          activities: items)
             }
     }
+
+    // MARK: - Calendrier
 
     private var periodStart: Date {
         let current = weekStart(of: .now)
