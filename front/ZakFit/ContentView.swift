@@ -17,7 +17,7 @@ struct ContentView: View {
             }
 
             Tab("Repas", systemImage: "fork.knife") {
-                
+                MealsView()
             }
 
             Tab("Activités", systemImage: "waveform.path.ecg") {
