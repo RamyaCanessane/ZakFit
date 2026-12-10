@@ -36,7 +36,7 @@ struct MacrosCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16).fill(.white)) // Figma
+        .background(RoundedRectangle(cornerRadius: 22).fill(.white).stroke(.borderGray)) 
     }
 
     private func text(_ value: Double, _ goal: Int?) -> String {

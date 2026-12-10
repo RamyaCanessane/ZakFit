@@ -10,5 +10,5 @@ import Foundation
 enum UserHealthGoal: String, Codable, CaseIterable {
     case weightLoss = "Perte de poids"
     case weightGain = "Prise de masse"
-    case maintenance = "Maintien"
+    case maintenance = "Maintien du poids"
 }
