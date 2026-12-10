@@ -7,25 +7,27 @@
 
 import SwiftUI
 
+enum AppTab: Hashable {
+    case home, meals, activities, profile
+}
+
 struct ContentView: View {
     @Environment(SessionManager.self) private var session
-    
-    var body: some View {
-        TabView {
-            Tab("Accueil", systemImage: "house.fill") {
-                
-            }
+    @State private var selection: AppTab = .home
 
-            Tab("Repas", systemImage: "fork.knife") {
+    var body: some View {
+        TabView(selection: $selection) {
+            Tab("Accueil", systemImage: "house.fill", value: AppTab.home) {
+                DashboardView { selection = .activities }
+            }
+            Tab("Repas", systemImage: "fork.knife", value: AppTab.meals) {
                 MealsView()
             }
-
-            Tab("Activités", systemImage: "waveform.path.ecg") {
-               ActivitiesView()
+            Tab("Activités", systemImage: "waveform.path.ecg", value: AppTab.activities) {
+                ActivitiesView()
             }
-
-            Tab("Profil", systemImage: "person.fill") {
-                Button("Se déconnecter") { session.logout() }
+            Tab("Profil", systemImage: "person.fill", value: AppTab.profile) {
+                Button("Se déconnecter") { session.logout() } // provisoire
             }
         }
         .tint(.mainOrange)
