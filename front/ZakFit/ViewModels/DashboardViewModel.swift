@@ -67,7 +67,7 @@ final class DashboardViewModel {
         guard let week = dashboard?.week else { return [] }
         return week.enumerated().flatMap { index, day in
             [WeekChartPoint(day: String(index), series: "Consommées", value: day.consumed.calories),
-             WeekChartPoint(day: String(index), series: "Brûlées", value: Double(day.caloriesBurned))]
+             WeekChartPoint(day: String(index), series: "Brûlées", value: Double(day.caloriesBurned ?? 0))]
         }
     }
 }
