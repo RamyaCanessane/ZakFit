@@ -118,4 +118,9 @@ final class AddMealViewModel {
             return false
         }
     }
+    
+    func addCustomFood(_ food: Food) {
+        foods.insert(food, at: 0)
+        add(food)
+    }
 }

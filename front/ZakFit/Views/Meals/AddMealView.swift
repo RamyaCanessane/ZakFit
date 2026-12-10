@@ -10,6 +10,7 @@ import SwiftUI
 struct AddMealView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var vm: AddMealViewModel
+    @State private var showCustomFood = false
     let onSaved: () async -> Void
 
     init(date: Date, onSaved: @escaping () async -> Void) {
@@ -35,6 +36,11 @@ struct AddMealView: View {
                     FoodResultsCard(foods: vm.searchResults,
                                     isAdded: { vm.isAdded($0) },
                                     onAdd: { vm.add($0) })
+                    Button { showCustomFood = true } label: {
+                        Label("Ajouter un aliment personnalisé", systemImage: "plus")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Color.mainOrange)
+                    }
                 }
 
                 if !vm.items.isEmpty {
@@ -71,6 +77,9 @@ struct AddMealView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .background(Color.bg)
+        }
+        .sheet(isPresented: $showCustomFood) {
+            CustomFoodSheet { food in vm.addCustomFood(food) }
         }
         .task { await vm.loadFoods() }
     }

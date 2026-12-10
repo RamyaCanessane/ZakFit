@@ -29,7 +29,7 @@ struct FoodSearchField: View {
         .padding(.horizontal, 12)
         .frame(height: 48)
         .background(RoundedRectangle(cornerRadius: 13).fill(.white))
-        .overlay(RoundedRectangle(cornerRadius: 13).stroke(Color.borderGray))
+        .overlay(RoundedRectangle(cornerRadius: 13).stroke(.borderFormGray))
     }
 }
 

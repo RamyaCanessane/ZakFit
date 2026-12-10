@@ -42,7 +42,8 @@ final class MealsViewModel {
         defer { isLoading = false }
         do {
             meals = try await mealService.fetchMeals(date: selectedDate)
-            if foodsByID.isEmpty {
+            let hasUnknownFood = meals.flatMap { $0.items }.contains { foodsByID[$0.foodID] == nil }
+            if foodsByID.isEmpty || hasUnknownFood {
                 let foods = try await foodService.fetchFoods()
                 foodsByID = Dictionary(foods.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             }

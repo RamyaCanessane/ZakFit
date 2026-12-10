@@ -18,4 +18,16 @@ struct FoodService {
         }
         return try await api.request("foods", query: query)
     }
+
+    func create(name: String, calories: Double, protein: Double,
+                carbs: Double, fat: Double) async throws -> Food {
+        try await api.request(
+            "foods",
+            method: .post,
+            body: CreateFoodRequest(name: name,
+                                    caloriesPer100g: calories,
+                                    proteinPer100g: protein,
+                                    carbsPer100g: carbs,
+                                    fatPer100g: fat))
+    }
 }

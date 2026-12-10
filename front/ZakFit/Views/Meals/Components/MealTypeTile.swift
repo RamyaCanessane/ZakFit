@@ -25,7 +25,7 @@ struct MealTypeTile: View {
             .background(RoundedRectangle(cornerRadius: 14)
                 .fill(isSelected ? Color.iconBg : .white))
             .overlay(RoundedRectangle(cornerRadius: 14)
-                .stroke(isSelected ? Color.mainOrange : Color.borderGray,
+                .stroke(isSelected ? Color.mainOrange : Color.borderFormGray,
                         lineWidth: isSelected ? 1.5 : 1))
         }
         .buttonStyle(.plain)
