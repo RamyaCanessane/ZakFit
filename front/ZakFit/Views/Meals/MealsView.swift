@@ -9,13 +9,25 @@ import SwiftUI
 
 struct MealsView: View {
     @State private var vm = MealsViewModel()
+    @State private var showAdd = false
 
     var body: some View {
         NavigationStack {
             List {
-                Text("Mes repas")
-                    .font(.system(size: 28, weight: .bold))
-                    .plainRow()
+                HStack {
+                    Text("Mes repas")
+                        .font(.system(size: 28, weight: .bold))               
+                    Spacer()
+                    Button { showAdd = true } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 40, height: 40)
+                            .background(Circle().fill(Color.mainOrange))
+                    }
+                    .buttonStyle(.borderless)
+                }
+                .plainRow()
 
                 DayNavigator(label: vm.dayLabel,
                              onPrevious: { vm.changeDay(by: -1) },
@@ -43,6 +55,9 @@ struct MealsView: View {
             .scrollContentBackground(.hidden)
             .background(Color.bg.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(isPresented: $showAdd) {
+                AddMealView(date: vm.selectedDate) { await vm.load() }
+            }
             .refreshable { await vm.load() }
             .task(id: vm.selectedDate) { await vm.load() }
         }

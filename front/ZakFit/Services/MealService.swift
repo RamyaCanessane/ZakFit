@@ -16,4 +16,13 @@ struct MealService {
             "meals",
             query: [URLQueryItem(name: "date", value: MealDay.queryString(for: date))])
     }
+
+    func create(type: MealType, date: Date, items: [MealItemRequest]) async throws {
+        let _: Meal = try await api.request(
+            "meals",
+            method: .post,
+            body: CreateMealRequest(type: type,
+                                    date: MealDay.utcMidnight(for: date),
+                                    items: items))
+    }
 }

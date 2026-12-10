@@ -41,7 +41,7 @@ struct ActivityFiltersSheet: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Plage de dates")
                     .font(.system(size: 12, weight: .bold))
-                HStack(spacing: 12) {
+                HStack(spacing: 11) {
                     dateField(title: "Du", date: $vm.dateFrom)
                     Spacer()
                     Text("–")
@@ -75,9 +75,9 @@ struct ActivityFiltersSheet: View {
                 .foregroundStyle(isSelected ? Color.mainOrange : Color.textGray)
                 .frame(maxWidth: .infinity)
                 .frame(height: 32)
-                .background(RoundedRectangle(cornerRadius: 8)
+                .background(RoundedRectangle(cornerRadius: 9)
                     .fill(isSelected ? Color.iconBg : .white))
-                .overlay(RoundedRectangle(cornerRadius: 8)
+                .overlay(RoundedRectangle(cornerRadius: 9)
                     .stroke(isSelected ? Color.mainOrange : Color.borderGray))
         }
         .buttonStyle(.plain)
@@ -87,7 +87,7 @@ struct ActivityFiltersSheet: View {
         HStack(spacing: 6) {
             Text(title)
                 .textCase(.uppercase)
-                .font(.system(size: 12))
+                .font(.system(size: 10))
                 .foregroundStyle(Color.textGray)
             DatePicker(title,
                        selection: Binding(get: { date.wrappedValue ?? .now },
