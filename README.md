@@ -16,7 +16,6 @@ zakfit/
 │   ├── create_tables.sql # Création du schéma de la base de données (à exécuter en premier)
 │   └── mocks.sql         # Insertion des données de test (à exécuter après) create_tables.sql)
 ├── docs/                 # Documentation et livrables de conception
-│   ├── api/              # Documentation / ressources liées à l'API
 │   ├── figma/            # Lien vers la maquette interactive Figma
 │   ├── merise/           # Dictionnaire de données (périmètre cœur sans features optionnelles), MCD, MLD et MPD
 │   └── uml/              # Diagrammes UML (cas d'utilisation et diagramme de classes)
