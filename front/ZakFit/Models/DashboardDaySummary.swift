@@ -10,7 +10,7 @@ import Foundation
 struct DashboardDaySummary: Codable, Sendable {
     let date: Date
     let consumed: MacroTotals
-    let burnedCalories: Double?
+    let caloriesBurned: Double?
     let activityMinutes: Int?
     let sessions: Int?
 }
