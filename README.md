@@ -21,7 +21,7 @@ zakfit/
 │   ├── merise/           # Dictionnaire de données (périmètre cœur sans features optionnelles), MCD, MLD et MPD
 │   └── uml/              # Diagrammes UML (cas d'utilisation et diagramme de classes)
 └── README.md
-
+```
 Installation et lancement
 
 1. Base de données (MariaDB)
