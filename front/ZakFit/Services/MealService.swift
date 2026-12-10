@@ -25,4 +25,8 @@ struct MealService {
                                     date: MealDay.utcMidnight(for: date),
                                     items: items))
     }
+    
+    func delete(id: UUID) async throws {
+        try await api.requestNoContent("meals/\(id.uuidString)", method: .delete)
+    }
 }

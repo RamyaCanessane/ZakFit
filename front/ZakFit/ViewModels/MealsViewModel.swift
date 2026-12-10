@@ -93,4 +93,16 @@ final class MealsViewModel {
         }
         return food.caloriesPer100g * grams / 100
     }
+    
+    func delete(_ section: MealSection) async {
+        errorMessage = nil
+        do {
+            for meal in section.meals {
+                try await mealService.delete(id: meal.id)
+            }
+            await load()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
 }

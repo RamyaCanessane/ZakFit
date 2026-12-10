@@ -61,6 +61,10 @@ final class APIService {
             throw APIError.decoding(error)
         }
     }
+    
+    func requestNoContent(_ path: String, method: HTTPMethod) async throws {
+        _ = try await perform(path, method: method, query: [], body: nil, requiresAuth: true)
+    }
 
     private func perform(_ path: String, method: HTTPMethod, query: [URLQueryItem],
                          body: (any Encodable)?, requiresAuth: Bool) async throws -> Data {
