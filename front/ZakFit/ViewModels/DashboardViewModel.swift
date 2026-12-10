@@ -8,8 +8,8 @@
 import Foundation
 
 struct WeekChartPoint: Identifiable {
-    let day: String      // "0" (lundi) à "6" (dimanche)
-    let series: String   // "Consommées" ou "Brûlées"
+    let day: String
+    let series: String
     let value: Double
 
     var id: String { day + series }

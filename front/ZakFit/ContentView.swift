@@ -27,7 +27,7 @@ struct ContentView: View {
                 ActivitiesView()
             }
             Tab("Profil", systemImage: "person.fill", value: AppTab.profile) {
-                Button("Se déconnecter") { session.logout() } // provisoire
+                ProfileView()
             }
         }
         .tint(.mainOrange)

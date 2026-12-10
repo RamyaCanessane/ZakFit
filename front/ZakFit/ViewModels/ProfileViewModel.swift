@@ -101,8 +101,8 @@ final class ProfileViewModel {
 
     var heightText: String { user?.height.map { "\($0) cm" } ?? "Non renseignée" }
     var weightText: String { user?.weight.map { "\(Display.quantity($0)) kg" } ?? "Non renseigné" }
-    var healthGoalText: String { user?.healthGoal?.rawValue ?? "Non défini" }
-
+    var healthGoalText: String { user?.healthGoal?.label ?? "Non défini" }
+    
     var dietText: String {
         let text = user?.dietPreference?.trimmingCharacters(in: .whitespaces) ?? ""
         return text.isEmpty ? "Non renseignées" : text

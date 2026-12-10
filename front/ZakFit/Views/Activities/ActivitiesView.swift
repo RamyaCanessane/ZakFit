@@ -102,6 +102,7 @@ struct ActivitiesView: View {
             }
             .sheet(isPresented: $showFilters) {
                 ActivityFiltersSheet(vm: vm)
+                    .presentationBackground(.white)
             }
             .refreshable { await vm.load() }
             .task { await vm.load() }

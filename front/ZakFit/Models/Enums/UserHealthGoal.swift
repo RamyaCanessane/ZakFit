@@ -10,5 +10,13 @@ import Foundation
 enum UserHealthGoal: String, Codable, CaseIterable {
     case weightLoss = "Perte de poids"
     case weightGain = "Prise de masse"
-    case maintenance = "Maintien du poids"
+    case maintenance = "Maintien"
+    
+    var label: String {
+        switch self {
+        case .weightLoss: return "Perte de poids"
+        case .weightGain: return "Prise de masse"
+        case .maintenance: return "Maintien du poids"
+        }
+    }
 }
